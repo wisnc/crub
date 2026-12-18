@@ -288,6 +288,10 @@ app partitions are placed on 64kb boundaries automatically and `pt write` refuse
 
 ## Version History / Changelog
 
+### 3.1.1
+
+- fix rare occurence of some firmware requiring USB Serial on boot not working on crub
+
 ### 3.1.0
 
 - ir blaster. `ir add`, `ir send`, `ir raw`, `ir del`, `ir list`. nec, samsung and sony protocol, codes saved in `/.crub/ir`

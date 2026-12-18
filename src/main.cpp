@@ -42,6 +42,24 @@ static bool mscStartStop(uint8_t power_condition, bool start, bool load_eject) {
     return true;
 }
 
+static bool usbStarted = false;
+
+bool usbStart() {
+    if (usbStarted) return true;
+    if (SD.cardType() == CARD_NONE) return false;
+    msc.vendorID("M5Stack");
+    msc.productID("CRUB");
+    msc.productRevision(CRUB_VERSION);
+    msc.onRead(mscRead);
+    msc.onWrite(mscWrite);
+    msc.onStartStop(mscStartStop);
+    msc.mediaPresent(false);
+    msc.begin(SD.cardSize() / 512, 512);
+    USB.productName("crub");
+    usbStarted = USB.begin();
+    return usbStarted;
+}
+
 #define SCROLL_ADDR        0x40
 #define SCROLL_INC_REG     0x50
 #define SCROLL_BTN_REG     0x20
@@ -273,19 +291,6 @@ void setup() {
                      running->label, (unsigned long)running->address);
             con.print(msg, COL_DIM);
         }
-    }
-
-    if (sdReady) {
-        msc.vendorID("M5Stack");
-        msc.productID("CRUB");
-        msc.productRevision(CRUB_VERSION);
-        msc.onRead(mscRead);
-        msc.onWrite(mscWrite);
-        msc.onStartStop(mscStartStop);
-        msc.mediaPresent(false);
-        msc.begin(SD.cardSize() / 512, 512);
-        USB.productName("crub");
-        USB.begin();
     }
 
     Wire.begin(GROVE_SDA, GROVE_SCL, 400000U);

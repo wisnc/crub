@@ -1186,6 +1186,12 @@ void Shell::cmdBeep(const char* args) {
 void Shell::cmdUsbSd() {
     extern USBMSC msc;
     extern bool usbSdActive;
+    extern bool usbStart();
+
+    if (!usbStart()) {
+        _con->print("usbsd: no SD card", COL_RED);
+        return;
+    }
 
     usbSdActive = true;
     msc.mediaPresent(true);
